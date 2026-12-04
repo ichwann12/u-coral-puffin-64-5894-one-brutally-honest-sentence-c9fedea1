@@ -26,6 +26,10 @@ def main():
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "")
     if not output_dir:
         raise SystemExit("MAKEFUN_OUTPUT_DIR is not set")
+    # Self-check the house gate before writing: UTF-8 text of 1 to 280
+    # characters, not only white space.
+    if not (1 <= len(ENTRY) <= 280) or not ENTRY.strip():
+        raise SystemExit("entry fails the 1-280 character gate")
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
